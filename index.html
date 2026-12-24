@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101827">
+  <meta name="description" content="A browser-based BLE smartwatch connection and data demo.">
+  <title>PulseLink — Smartwatch Connect</title>
+  <link rel="stylesheet" href="./styles.css">
+  <script type="module" src="./src/app.js"></script>
+</head>
+<body>
+  <main class="shell">
+    <header class="topbar">
+      <a class="brand" href="#top" aria-label="PulseLink home">
+        <span class="brand-mark" aria-hidden="true">P</span>
+        <span>PulseLink</span>
+      </a>
+      <span class="eyebrow">SMARTWATCH COMPANION</span>
+    </header>
+
+    <section class="intro" id="top">
+      <p class="eyebrow">BLUETOOTH LOW ENERGY</p>
+      <h1>Your watch.<br><span>One clear dashboard.</span></h1>
+      <p class="intro-copy">Connect a compatible smartwatch and view the information it shares over standard Bluetooth services.</p>
+      <div class="connection-panel">
+        <div class="connection-copy">
+          <span class="status-dot" id="statusDot" aria-hidden="true"></span>
+          <div>
+            <strong id="connectionStatus">Not connected</strong>
+            <p id="connectionHint">Choose a nearby BLE device to get started.</p>
+          </div>
+        </div>
+        <div class="button-row">
+          <button class="button button-primary" id="connectButton" type="button">Connect a watch</button>
+          <button class="button button-secondary" id="reconnectButton" type="button" disabled>Reconnect</button>
+          <button class="button button-quiet" id="disconnectButton" type="button" disabled>Disconnect</button>
+        </div>
+      </div>
+      <p class="compatibility-note" id="compatibilityNote" role="status">Checking browser Bluetooth support…</p>
+    </section>
+
+    <section class="dashboard" aria-label="Smartwatch data">
+      <article class="metric-card heart-card">
+        <div class="card-topline"><span>HEART RATE</span><span class="metric-icon" aria-hidden="true">♥</span></div>
+        <div class="metric-value"><span id="heartRateValue">--</span><small>BPM</small></div>
+        <p class="metric-caption" id="heartRateStatus">Waiting for a compatible sensor</p>
+      </article>
+      <article class="metric-card battery-card">
+        <div class="card-topline"><span>WATCH BATTERY</span><span class="metric-icon" aria-hidden="true">▰</span></div>
+        <div class="metric-value"><span id="batteryValue">--</span><small>%</small></div>
+        <div class="battery-track" aria-label="Battery level"><span id="batteryBar"></span></div>
+        <p class="metric-caption" id="batteryStatus">No battery reading yet</p>
+      </article>
+    </section>
+
+    <section class="details-grid">
+      <article class="surface device-card">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">CONNECTED DEVICE</p>
+            <h2>Watch details</h2>
+          </div>
+          <span class="device-icon" aria-hidden="true">⌚</span>
+        </div>
+        <dl class="details-list">
+          <div><dt>Device name</dt><dd id="deviceName">—</dd></div>
+          <div><dt>Manufacturer</dt><dd id="manufacturerName">Not provided</dd></div>
+          <div><dt>Model</dt><dd id="modelNumber">Not provided</dd></div>
+          <div><dt>Firmware</dt><dd id="firmwareRevision">Not provided</dd></div>
+          <div><dt>Software</dt><dd id="softwareRevision">Not provided</dd></div>
+        </dl>
+        <button class="text-button" id="refreshButton" type="button" disabled>Refresh watch information ↻</button>
+      </article>
+
+      <article class="surface services-card">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">BLUETOOTH GATT</p>
+            <h2>Available data</h2>
+          </div>
+        </div>
+        <div class="service-row"><span class="service-indicator" id="batteryIndicator"></span><div><strong>Battery Service</strong><p id="batteryServiceState">Not checked</p></div></div>
+        <div class="service-row"><span class="service-indicator" id="deviceInfoIndicator"></span><div><strong>Device Information</strong><p id="deviceInfoServiceState">Not checked</p></div></div>
+        <div class="service-row"><span class="service-indicator" id="heartRateIndicator"></span><div><strong>Heart Rate Service</strong><p id="heartRateServiceState">Not checked</p></div></div>
+        <p class="fine-print">A service may be unavailable because the watch does not expose it to third-party BLE clients.</p>
+      </article>
+    </section>
+
+    <section class="surface activity-card">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">CONNECTION HISTORY</p>
+          <h2>Activity log</h2>
+        </div>
+        <button class="text-button" id="clearLogButton" type="button">Clear log</button>
+      </div>
+      <ol class="log-list" id="activityLog" aria-live="polite">
+        <li><time>Ready</time><span>App loaded. No smartwatch is connected.</span></li>
+      </ol>
+    </section>
+
+    <footer>
+      <p>PulseLink is a learning project. Sensor readings are displayed as received and are not medical measurements or advice.</p>
+      <p>BLE access is controlled by your browser. You can disconnect at any time.</p>
+    </footer>
+  </main>
+</body>
+</html>
