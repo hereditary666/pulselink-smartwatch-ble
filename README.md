@@ -2,6 +2,8 @@
 
 A small browser application that connects to a compatible smartwatch over Bluetooth Low Energy (BLE) and displays data exposed through standard Bluetooth GATT services.
 
+**Repository:** https://github.com/hereditary666/pulselink-smartwatch-ble
+
 ## Features
 
 - Browser device chooser and explicit user permission.
@@ -52,23 +54,19 @@ A small browser application that connects to a compatible smartwatch over Blueto
 npm test
 ```
 
-The automated tests validate the BLE value decoders. They do not replace testing with a physical smartwatch.
+The automated tests validate the BLE value decoders. They do not replace testing with a physical smartwatch. GitHub Actions also runs the test suite on pushes to `main` and on pull requests.
 
 ## Manual hardware test checklist
 
 See [TESTING.md](./TESTING.md) for the hardware test cases and a results table to complete after using a real watch.
 
-## GitHub publishing
+## GitHub repository
 
-Create a new empty repository on GitHub, then run the following commands from this folder (replace the URL with your repository's URL):
+The project is published at https://github.com/hereditary666/pulselink-smartwatch-ble. Clone it with:
 
 ```bash
-git init
-git add .
-git commit -m "Build PulseLink smartwatch BLE companion"
-git branch -M main
-git remote add origin https://github.com/YOUR-USERNAME/pulselink-smartwatch-ble.git
-git push -u origin main
+git clone https://github.com/hereditary666/pulselink-smartwatch-ble.git
+cd pulselink-smartwatch-ble
 ```
 
 Do not commit access tokens, passwords, or private device data.
